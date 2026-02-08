@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Propose Day 😏</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #fff7cc, #ffe680);
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .box {
+      background: #fffdf0;
+      padding: 40px;
+      border-radius: 22px;
+      text-align: center;
+      width: 420px;
+      animation: fade 1s ease;
+    }
+    .heart {
+      font-size: 60px;
+      animation: tilt 2s infinite;
+    }
+    .eyes {
+      font-size: 26px;
+      animation: roll 3s infinite;
+    }
+    .text {
+      margin-top: 18px;
+      min-height: 75px;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+    .drama {
+      font-size: 13px;
+      color: #777;
+      margin-top: 8px;
+    }
+    button {
+      margin-top: 22px;
+      padding: 12px 30px;
+      background: #ffcc00;
+      border: none;
+      border-radius: 25px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    @keyframes fade {
+      from {opacity:0; transform:translateY(20px);}
+      to {opacity:1; transform:translateY(0);}
+    }
+    @keyframes tilt {
+      0%,100% {transform:rotate(0deg);}
+      50% {transform:rotate(-8deg);}
+    }
+    @keyframes roll {
+      0% {transform:translateX(0);}
+      30% {transform:translateX(-5px);}
+      60% {transform:translateX(5px);}
+      100% {transform:translateX(0);}
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="box">
+  <div class="heart">💛</div>
+  <div class="eyes">🙄</div>
+
+  <div class="text" id="typing"></div>
+
+  <div class="drama">
+    tumne socha hoga sketchbook ke chakkar mein main aaj ka din bhool jaunga 😏
+  </div>
+
+  <button onclick="location.href='page3.html'">Continue</button>
+</div>
+
+<script>
+  const msg =
+    "So today is Propose Day 💛\n" +
+    "haan haan thoda drama hai…\n" +
+    "but main bhoola nahi 😌";
+
+  let i = 0;
+  const el = document.getElementById("typing");
+
+  function type() {
+    if (i < msg.length) {
+      el.innerHTML += msg[i] === "\n" ? "<br>" : msg[i];
+      i++;
+      setTimeout(type, 45);
+    }
+  }
+  type();
+</script>
+
+</body>
+</html>
