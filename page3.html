@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For You 💛</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #fff7cc, #ffe680);
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+    .box {
+      background: #fffdf0;
+      padding: 40px;
+      border-radius: 22px;
+      text-align: center;
+      width: 420px;
+      z-index: 2;
+      animation: fade 1s ease;
+    }
+    .heart {
+      position: absolute;
+      font-size: 22px;
+      animation: float 6s infinite;
+    }
+    @keyframes float {
+      0% {opacity:0; transform:translateY(0);}
+      50% {opacity:1;}
+      100% {opacity:0; transform:translateY(-600px);}
+    }
+    @keyframes fade {
+      from {opacity:0; transform:translateY(20px);}
+      to {opacity:1; transform:translateY(0);}
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="box">
+  <p>
+    I don’t want anything dramatic<br>
+    just something honest<br><br>
+    Will you be mine 💛
+  </p>
+</div>
+
+<script>
+  setInterval(() => {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = "💛";
+    h.style.left = Math.random()*100 + "vw";
+    h.style.bottom = "0";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+  },500);
+</script>
+
+</body>
+</html>
